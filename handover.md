@@ -146,3 +146,9 @@ WHERE customer_ref = 44;
       3921 |           44
 (2 rows)
 ```
+
+## Corrections
+
+| Fault | Finding query | Count | Check result |
+|---|---|---|---|
+| Trailing space in city value "berlin " (length 7) so it did not match "Berlin" | SELECT count(*) FROM customers WHERE city = 'berlin '; | 2 | 0 (after fix) |
