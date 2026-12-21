@@ -26,8 +26,6 @@ The eleven tables of cloudbyte, one heading each, in the order schema.sql declar
 | plan | one of three: basic (16), enterprise (9), standard (18) | SELECT plan, count(*) FROM customers GROUP BY plan ORDER BY plan; |
 | status | active (38) or churned (5) | SELECT status, count(*) FROM customers GROUP BY status ORDER BY status; |
 
-| column | what it holds | the query that proved it |
-| ------ | ------------- | ------------------------ |
 | contact_1_email | the customer's first email, filled on 41 of the 43 customers | SELECT count(*) FILTER (WHERE contact_1_email <> '') AS has_1, count(*) FILTER (WHERE contact_2_email <> '') AS has_2, count(*) FILTER (WHERE contact_3_email <> '') AS has_3 FROM customers; |
 | contact_2_email | a second email, filled on 29 of the 43 | SELECT count(*) FILTER (WHERE contact_1_email <> '') AS has_1, count(*) FILTER (WHERE contact_2_email <> '') AS has_2, count(*) FILTER (WHERE contact_3_email <> '') AS has_3 FROM customers; |
 | contact_3_email | a third email, filled on 2 of the 43. A fourth contact has nowhere to go: no column holds one, and finding a customer by email means searching all three columns | SELECT count(*) FILTER (WHERE contact_1_email <> '') AS has_1, count(*) FILTER (WHERE contact_2_email <> '') AS has_2, count(*) FILTER (WHERE contact_3_email <> '') AS has_3 FROM customers; |
@@ -152,3 +150,5 @@ The eleven tables of cloudbyte, one heading each, in the order schema.sql declar
 | path | the page path that was visited | SELECT hit_id, customer_ref, contact_ref, hit_at, path, status_code, duration_ms FROM portal_hits ORDER BY hit_id LIMIT 5; |
 | status_code | 200 (OK), 404 (not found) or 500 (server error) | SELECT status_code, count(*) FROM portal_hits GROUP BY status_code ORDER BY status_code; |
 | duration_ms | how long the page took to load in milliseconds | SELECT hit_id, customer_ref, contact_ref, hit_at, path, status_code, duration_ms FROM portal_hits ORDER BY hit_id LIMIT 5; |
+
+portal_hits has no rows after 2025-11-28 20:57:12, while tickets go until 2025-12-31 08:07:00. Found with SELECT max(hit_at) FROM portal_hits; SELECT max(opened_at) FROM tickets;
