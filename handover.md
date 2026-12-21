@@ -41,28 +41,11 @@ The eleven tables of cloudbyte, one heading each, in the order schema.sql declar
 
 ## instances
 
-*404 rows.* `SELECT count(*) FROM instances;`
-
-| column | what it holds | the query that proved it |
-|--------|---------------|--------------------------|
-| instance_id | sequential number starting at 1001 | SELECT instance_id, customer_ref, region, instance_type, launched_on, terminated_on FROM instances ORDER BY instance_id LIMIT 5; |
-| customer_ref | points to a customer_id in the customers table | SELECT instance_id, customer_ref, region, instance_type, launched_on, terminated_on FROM instances ORDER BY instance_id LIMIT 5; |
-| region | one of three: eu-central-1 (138), eu-north-1 (141), eu-west-1 (125) | SELECT region, count(*) FROM instances GROUP BY region ORDER BY region; |
-| instance_type | one of the five types from pricing: cb.gpu (91), cb.large (87), cb.medium (65), cb.small (77), cb.xlarge (84) | SELECT instance_type, count(*) FROM instances GROUP BY instance_type ORDER BY instance_type; |
-| launched_on | date the instance was started | SELECT instance_id, customer_ref, region, instance_type, launched_on, terminated_on FROM instances ORDER BY instance_id LIMIT 5; |
-| terminated_on | date the instance was stopped, or empty if still running (328 running, 76 terminated) | SELECT count(*) FILTER (WHERE terminated_on IS NULL) AS still_running, count(*) FILTER (WHERE terminated_on IS NOT NULL) AS terminated FROM instances; |
+*Half A's table: the other side maps it.*
 
 ## usage_daily
 
-*180,660 rows.* `SELECT count(*) FROM usage_daily;`
-
-| column | what it holds | the query that proved it |
-|--------|---------------|--------------------------|
-| usage_id | sequential number starting at 1 | SELECT usage_id, instance_id, day, hours, cost_eur FROM usage_daily ORDER BY usage_id LIMIT 5; |
-| instance_id | points to an instance_id in the instances table | SELECT usage_id, instance_id, day, hours, cost_eur FROM usage_daily ORDER BY usage_id LIMIT 5; |
-| day | the calendar date of the usage (from 2024-01-01 to 2025-12-31) | SELECT min(day) AS earliest, max(day) AS latest FROM usage_daily; |
-| hours | hours the instance ran that day (normally 0–24, but 12 rows have negative values) | SELECT min(hours), max(hours), round(avg(hours), 1) FROM usage_daily; |
-| cost_eur | the cost in euros for that day | SELECT usage_id, instance_id, day, hours, cost_eur FROM usage_daily ORDER BY usage_id LIMIT 5; |
+*Half A's table: the other side maps it.*
 
 ## invoices
 
@@ -70,16 +53,7 @@ The eleven tables of cloudbyte, one heading each, in the order schema.sql declar
 
 ## invoice_lines
 
-*3811 rows.* `SELECT count(*) FROM invoice_lines;`
-
-| column | what it holds | the query that proved it |
-|--------|---------------|--------------------------|
-| line_id | sequential number starting at 20001 | SELECT line_id, invoice_id, line_desc, qty, trn_amt_3, vat_rate FROM invoice_lines ORDER BY line_id LIMIT 5; |
-| invoice_id | points to an invoice_id in the invoices table | SELECT line_id, invoice_id, line_desc, qty, trn_amt_3, vat_rate FROM invoice_lines ORDER BY line_id LIMIT 5; |
-| line_desc | description of the charge (compute type and instance) | SELECT line_id, invoice_id, line_desc, qty, trn_amt_3, vat_rate FROM invoice_lines ORDER BY line_id LIMIT 5; |
-| qty | the quantity billed | SELECT line_id, invoice_id, line_desc, qty, trn_amt_3, vat_rate FROM invoice_lines ORDER BY line_id LIMIT 5; |
-| trn_amt_3 | the amount charged | SELECT line_id, invoice_id, line_desc, qty, trn_amt_3, vat_rate FROM invoice_lines ORDER BY line_id LIMIT 5; |
-| vat_rate | always 19% | SELECT vat_rate, count(*) FROM invoice_lines GROUP BY vat_rate ORDER BY vat_rate; |
+*Half A's table: the other side maps it.*
 
 ## contacts
 
