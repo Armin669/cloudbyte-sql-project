@@ -152,5 +152,4 @@ WHERE customer_ref = 44;
 | Fault | Finding query | Count | Check result |
 |---|---|---|---|
 | Trailing space in city value "berlin " (length 7) so it did not match "Berlin" | SELECT count(*) FROM customers WHERE city = 'berlin '; | 2 | 0 (after fix) |
-
 | Null resolved_minutes on closed tickets (no duration calculated) | SELECT count(*) FROM tickets WHERE closed_at IS NOT NULL AND resolved_minutes IS NULL; | 103 | 0 (after fix) |
