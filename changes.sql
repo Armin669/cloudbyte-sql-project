@@ -48,3 +48,9 @@ DELETE FROM tickets WHERE customer_ref IN (42, 43);
 DELETE FROM portal_hits WHERE customer_ref IN (42, 43);
 DELETE FROM customers WHERE customer_id IN (42, 43);
 COMMIT;
+
+-- Repair: tickets whose customer_ref names no customer in customers, deleted with their ticket_notes
+BEGIN;
+DELETE FROM ticket_notes WHERE ticket_id IN (SELECT t.ticket_id FROM tickets t LEFT JOIN customers c ON c.customer_id = t.customer_ref WHERE c.customer_id IS NULL);
+DELETE FROM tickets WHERE ticket_id IN (SELECT t.ticket_id FROM tickets t LEFT JOIN customers c ON c.customer_id = t.customer_ref WHERE c.customer_id IS NULL);
+COMMIT;
