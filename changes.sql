@@ -10,3 +10,8 @@ SET resolved_minutes = round(EXTRACT(EPOCH FROM (closed_at - opened_at)) / 60)
 WHERE closed_at IS NOT NULL 
   AND resolved_minutes IS NULL;
 COMMIT;
+
+-- Repair: closed_at earlier than opened_at on tickets (rebuilt from opened_at plus resolved_minutes)
+BEGIN;
+UPDATE tickets SET closed_at = opened_at + resolved_minutes * INTERVAL '1 minute' WHERE closed_at < opened_at;
+COMMIT;
