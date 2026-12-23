@@ -15,3 +15,13 @@ COMMIT;
 BEGIN;
 UPDATE tickets SET closed_at = opened_at + resolved_minutes * INTERVAL '1 minute' WHERE closed_at < opened_at;
 COMMIT;
+
+-- Repair: Acme GmbH listed twice in customers (copy 41 merged into 1)
+BEGIN;
+UPDATE instances SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE invoices SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE contacts SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE tickets SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE portal_hits SET customer_ref = 1 WHERE customer_ref = 41;
+DELETE FROM customers WHERE customer_id = 41;
+COMMIT;

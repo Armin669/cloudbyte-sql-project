@@ -154,3 +154,4 @@ WHERE customer_ref = 44;
 | Trailing space in city value "berlin " (length 7) so it did not match "Berlin" | SELECT count(*) FROM customers WHERE city = 'berlin '; | 2 | 0 (after fix) |
 | Null resolved_minutes on closed tickets (no duration calculated) | SELECT count(*) FROM tickets WHERE closed_at IS NOT NULL AND resolved_minutes IS NULL; | 103 | 0 (after fix) |
 | Tickets that close before they open (closed_at earlier than opened_at) | SELECT count(*) AS rows_to_fix FROM tickets WHERE closed_at < opened_at; | 2 | 0 (after fix) |
+| Acme GmbH listed twice in customers (ids 1 and 41). Copy 41 merged into 1. The DELETE removed the address anke@acmegmbh.example, which no other row holds | SELECT lower(btrim(company_name)) AS company, count(*) AS rows FROM customers GROUP BY lower(btrim(company_name)) HAVING count(*) > 1; | 1 | 0 (0 rows after fix) |
